@@ -1,0 +1,40 @@
+[package]
+name = "oled_ssd1306_12864"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[dependencies]
+embassy-embedded-hal = { version = "0.3.0", features = ["defmt"] }
+embassy-sync = { version = "0.6.2",  features = ["defmt"] }
+embassy-executor = { version = "0.7.0", features = ["arch-cortex-m", "executor-thread", "executor-interrupt", "defmt"] }
+embassy-time = { version = "0.4.0", features = ["defmt", "defmt-timestamp-uptime"] }
+embassy-rp = { version = "0.4.0", features = ["defmt", "unstable-pac", "time-driver", "critical-section-impl", "rp235xa", "binary-info"] }
+
+
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+
+cortex-m-rt = "0.7.0"
+critical-section = "1.1"
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+embedded-graphics = "0.8.1"
+
+display-interface = "0.5.0"
+heapless = "0.8"
+
+embedded-hal-1 = { package = "embedded-hal", version = "1.0" }
+embedded-hal-async = "1.0"
+embedded-hal-bus = { version = "0.1", features = ["async"] }
+embedded-io-async = { version = "0.6.1", features = ["defmt-03"] }
+embedded-storage = { version = "0.3" }
+static_cell = "2.1"
+portable-atomic = { version = "1.5", features = ["critical-section"] }
+log = "0.4"
+embedded-vintage-fonts = "0.2.0"
+ssd1306 = "0.10.0"
+
+
+[profile.release]
+# Enable generation of debug symbols even on release builds
+debug = true
